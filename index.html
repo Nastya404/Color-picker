@@ -1,116 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab_1.Color Picker</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Конвертер цветовых моделей</title>
 </head>
 
 <body>
-    <header>
-        <h1>Конвертер цветовых моделей</h1>
-        <p>Изменяйте значения — и наблюдайте за преобразованием цвета в реальном времени</p>
-    </header>
-    <main>
-
-        <section class="color-pickers">
-            <div class="control-group">
-                <label for="simple-color-picker">Визуальный выбор:</label>
-                <input type="color" id="simple-color-picker" value="#ff0000">
-            </div>
-            <div class="control-group">
-                <label for="hex-input">HEX-код:</label>
-                <input type="text" id="hex-input" value="#ff0000" maxlength="7">
-            </div>
-        </section>
-
-        <section class="color-models">
-
-            <!-- Панель RGB -->
-            <div class="model-panel" id="rgb-pannel">
-                <h3>RGB</h3>
-                <div class="input-group">
-                    <label for="r-slider">R:</label>
-                    <input type="range" id="r-slider" min="0" max="255" value="255">
-                    <input type="number" id="r-input" min="0" max="255" value="255">
-                </div>
-
-                <div class="input-group">
-                    <label for="g-slider">G:</label>
-                    <input type="range" id="g-slider" min="0" max="255" value="0">
-                    <input type="number" id="g-input" min="0" max="255" value="0">
-                </div>
-
-                <div class="input-group">
-                    <label for="b-slider">B:</label>
-                    <input type="range" id="b-slider" min="0" max="255" value="0">
-                    <input type="number" id="b-input" min="0" max="255" value="0">
-                </div>
-            </div>
-
-            <!-- Панель XYZ -->
-            <div class="model-panel" id="xyz-pannel">
-                <h3>XYZ</h3>
-                <div class="input-group">
-                    <label for="x-slider">X:</label>
-                    <input type="range" id="x-slider" min="0" max="100" value="41" step="0.1">
-                    <input type="number" id="x-input" min="0" max="100" value="41.24" step="0.01">
-                </div>
-
-                <div class="input-group">
-                    <label for="y-slider">Y:</label>
-                    <input type="range" id="y-slider" min="0" max="100" value="21" step="0.1">
-                    <input type="number" id="y-input" min="0" max="100" value="21.26" step="0.01">
-                </div>
-
-                <div class="input-group">
-                    <label for="z-slider">Z:</label>
-                    <input type="range" id="z-slider" min="0" max="100" value="2" step="0.1">
-                    <input type="number" id="z-input" min="0" max="100" value="1.93" step="0.01">
-                </div>
-            </div>
-
-            <!-- Панель HLS -->
-            <div class="model-panel" id="hls-panel">
-                <h3>HLS</h3>
-                <div class="input-group">
-                    <label for="h-slider">H:</label>
-                    <input type="range" id="h-slider" min="0" max="360" value="0">
-                    <input type="number" id="h-input" min="0" max="360" value="0">
-                </div>
-                <div class="input-group">
-                    <label for="l-slider">L:</label>
-                    <input type="range" id="l-slider" min="0" max="100" value="50">
-                    <input type="number" id="l-input" min="0" max="100" value="50">
-                </div>
-                <div class="input-group">
-                    <label for="s-slider">S:</label>
-                    <input type="range" id="s-slider" min="0" max="100" value="100">
-                    <input type="number" id="s-input" min="0" max="100" value="100">
-                </div>
-            </div>
-
-        </section>
-    </main>
-
-    <footer>
-        <section class="documentation">
-            <h2>Как пользоваться приложением?</h2>
-            <p>Это интерактивный конвертер цветов. Изменяйте значения любым удобным способом:</p>
-            <ul>
-                <li>Используйте визуальный пикер или введите HEX-код для быстрого выбора.</li>
-                <li>Меняйте значения с помощью ползунков или точного ввода чисел в любой из трех моделей (RGB, XYZ,
-                    HLS).
-                </li>
-                <li>При изменении одного значения все остальные автоматически пересчитываются.</li>
-            </ul>
-            <p>Цвет в большом блоке сверху отображает текущее выбранное значение.</p>
-        </section>
-    </footer>
-    
-    <script src="script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="./main.jsx"></script>
 </body>
 
 </html>

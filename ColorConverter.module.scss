@@ -1,0 +1,434 @@
+$gradient: linear-gradient(15deg, rgba(238, 174, 202, 1) 25%, rgba(148, 183, 233, 1) 70%);
+$card-bg: rgba(255, 255, 255, 0.95);
+$panel-bg: rgba(255, 255, 255, 0.9);
+$accent: #3498db;
+$accent-hover: #2980b9;
+$text-primary: #2c3e50;
+$text-secondary: #7f8c8d;
+$shadow-light: rgba(0, 0, 0, 0.1);
+$shadow-medium: rgba(0, 0, 0, 0.15);
+$shadow-heavy: rgba(0, 0, 0, 0.25);
+$radius: 16px;
+$radius-sm: 8px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Анимации ─────────────────────────────────────────────────────────────────
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+    }
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px $accent;
+    }
+
+    50% {
+        box-shadow: 0 0 20px $accent, 0 0 30px $accent;
+    }
+}
+
+//  Корень приложения 
+
+.app {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: $gradient;
+    min-height: 100vh;
+    padding: 20px;
+    color: $text-primary;
+    line-height: 1.6;
+}
+
+//  Шапка
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out;
+
+    &Title {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, #fff, #e3f2fd);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+    }
+
+    &Subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+    }
+}
+
+//  Основной блок 
+
+.main {
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+//  Превью цвета
+
+.colorPreview {
+    margin: 0 auto;
+    width: 100%;
+    height: 200px;
+    border-radius: $radius;
+    margin-bottom: 40px;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 8px 30px $shadow-medium;
+}
+
+//  Пикеры 
+
+.colorPickers {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.controlGroup {
+    background: $card-bg;
+    padding: 25px;
+    border-radius: $radius;
+    box-shadow: 0 10px 30px $shadow-light;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: $transition;
+    backdrop-filter: blur(10px);
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px $shadow-medium;
+    }
+
+    label {
+        font-weight: 600;
+        color: $text-primary;
+        font-size: 1.1rem;
+    }
+}
+
+.colorInput {
+    width: 120px;
+    height: 120px;
+    border: none;
+    cursor: pointer;
+    border-radius: $radius-sm;
+    transition: $transition;
+
+    &:hover {
+        transform: scale(1.1);
+        animation: pulse 1.5s infinite;
+    }
+}
+
+.hexInput {
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: $radius-sm;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    font-family: 'Courier New', monospace;
+    transition: $transition;
+    outline: none;
+
+    &:focus {
+        border-color: $accent;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        transform: scale(1.02);
+    }
+}
+
+//   Сетка моделей
+
+.colorModels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+//   Панель модели
+
+.modelPanel {
+    background: $panel-bg;
+    padding: 30px;
+    border-radius: $radius;
+    box-shadow: 0 15px 35px $shadow-light;
+    transition: $transition;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: $gradient;
+    }
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px $shadow-medium;
+    }
+
+    &:focus-within {
+        animation: glow 2s infinite;
+    }
+}
+
+.panelTitle {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: $gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 25px;
+}
+
+//   Строка ввода
+
+.inputGroup {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: $radius-sm;
+    transition: $transition;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.02);
+    }
+}
+
+.label {
+    min-width: 30px;
+    font-weight: 600;
+    color: $text-primary;
+    font-size: 1.1rem;
+}
+
+.slider {
+    flex-grow: 1;
+    height: 10px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    outline: none;
+    cursor: pointer;
+    transition: $transition;
+    -webkit-appearance: none;
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: $gradient;
+        cursor: pointer;
+        box-shadow: 0 2px 8px $shadow-medium;
+        transition: $transition;
+
+        &:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px $shadow-heavy;
+        }
+    }
+
+    &::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: $gradient;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 2px 8px $shadow-medium;
+    }
+}
+
+.number {
+    width: 85px;
+    padding: 10px 12px;
+    text-align: center;
+    border: 2px solid #e0e0e0;
+    border-radius: $radius-sm;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.9);
+    transition: $transition;
+    font-size: 1rem;
+    outline: none;
+
+    &:focus {
+        border-color: $accent;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        background: white;
+    }
+
+    &:hover {
+        border-color: $accent-hover;
+    }
+}
+
+//   Футер 
+
+.footer {
+    margin-top: 60px;
+    animation: fadeInUp 1.2s ease-out 0.4s both;
+}
+
+.documentation {
+    background: $card-bg;
+    padding: 40px;
+    border-radius: $radius;
+    box-shadow: 0 15px 35px $shadow-light;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    h2 {
+        color: $text-primary;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        text-align: center;
+        background: $gradient;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    p {
+        color: $text-secondary;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 15px 20px;
+        margin-bottom: 10px;
+        border-radius: $radius-sm;
+        border-left: 4px solid $accent;
+        transition: $transition;
+        color: $text-primary;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateX(5px);
+        }
+
+        &::before {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+//  Адаптив 
+
+@media (max-width: 768px) {
+    .headerTitle {
+        font-size: 2.2rem;
+    }
+
+    .colorPickers {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .controlGroup {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .colorModels {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .modelPanel {
+        padding: 20px;
+    }
+
+    .inputGroup {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .number {
+        width: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app {
+        padding: 15px;
+    }
+
+    .headerTitle {
+        font-size: 1.8rem;
+    }
+
+    .documentation {
+        padding: 25px;
+    }
+
+    .inputGroup {
+        flex-wrap: wrap;
+    }
+
+    .label {
+        min-width: 25px;
+    }
+}
